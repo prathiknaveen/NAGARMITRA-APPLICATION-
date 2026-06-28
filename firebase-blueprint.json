@@ -1,0 +1,152 @@
+{
+  "entities": {
+    "IssueReport": {
+      "title": "IssueReport",
+      "description": "A citizen-submitted civic complaint or grievance report",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique auto-generated or specified ID for the report"
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Potholes", "Water Leakage", "Streetlight Failure", "Waste Management", "Others"],
+          "description": "The category classification of the reported issue"
+        },
+        "title": {
+          "type": "string",
+          "description": "Subject title summarizing the grievance"
+        },
+        "description": {
+          "type": "string",
+          "description": "Detailed description of the issue"
+        },
+        "severity": {
+          "type": "string",
+          "enum": ["Low", "Medium", "High"],
+          "description": "Priority severity level"
+        },
+        "possibleLocation": {
+          "type": "string",
+          "description": "Verbal location or ward context"
+        },
+        "additionalDetails": {
+          "type": "string",
+          "description": "Gemini AI processing notes, landmarks or verification indicators"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Pending Review", "Assigned Work Sequence", "Resolved", "In Progress", "Rejected"],
+          "description": "Municipal lifecycle resolution status"
+        },
+        "upvotes": {
+          "type": "number",
+          "description": "In-app community agreement and urgency-escalation upvotes count"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Formated ISO string when registered"
+        }
+      },
+      "required": ["id", "category", "title", "description", "severity", "status", "upvotes", "createdAt"]
+    },
+    "CivicNotice": {
+      "title": "CivicNotice",
+      "description": "Official broadcast bulletins or emergency warnings made by civic officials",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string",
+          "enum": ["warning", "info", "success"]
+        },
+        "date": {
+          "type": "string"
+        }
+      },
+      "required": ["id", "title", "description", "type", "date"]
+    },
+    "CommunityPoll": {
+      "title": "CommunityPoll",
+      "description": "Civic referendum or proposal options where citizens vote to shape municipal policies",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "options": {
+          "type": "object",
+          "description": "A dynamic record mapping voting items to current counts"
+        },
+        "totalVotes": {
+          "type": "number"
+        }
+      },
+      "required": ["id", "title", "description", "options", "totalVotes"]
+    },
+    "User": {
+      "title": "User",
+      "description": "A registered resident profile",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique user UID from Firebase auth"
+        },
+        "name": {
+          "type": "string"
+        },
+        "email": {
+          "type": "string"
+        },
+        "avatar": {
+          "type": "string"
+        },
+        "nagarPoints": {
+          "type": "number"
+        },
+        "rank": {
+          "type": "string",
+          "enum": ["Nagrik", "Sarthi", "Prahari", "Mitra"]
+        },
+        "reportsCount": {
+          "type": "number"
+        }
+      },
+      "required": ["id", "name", "email", "avatar", "nagarPoints", "rank", "reportsCount"]
+    }
+  },
+  "firestore": {
+    "reports": {
+      "schema": "IssueReport",
+      "description": "Citizen filed municipal civic complaints and tracking parameters"
+    },
+    "notices": {
+      "schema": "CivicNotice",
+      "description": "Emergency notices and road closure instructions"
+    },
+    "polls": {
+      "schema": "CommunityPoll",
+      "description": "Active community referendum and budget choice options"
+    },
+    "users": {
+      "schema": "User",
+      "description": "Resident users directory containing gamified progress metrics"
+    }
+  }
+}

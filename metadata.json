@@ -1,0 +1,6 @@
+{
+  "name": "NagarMitra",
+  "description": "Your modern AI-powered civic companion for reporting local issues, discovering utility services, participating in community polls, and chatting with our civic assistant.",
+  "requestFramePermissions": ["microphone", "camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

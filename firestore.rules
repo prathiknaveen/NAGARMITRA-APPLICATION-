@@ -1,0 +1,113 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Global safety net: default deny is the baseline
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Core validation helpers
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-+]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    // Reports schema checker & validations
+    function isValidReport(data) {
+      return data.id is string
+        && data.category is string
+        && data.category.size() <= 100
+        && data.title is string
+        && data.title.size() <= 200
+        && data.description is string
+        && data.severity is string
+        && data.status is string
+        && data.upvotes is number
+        && data.createdAt is string;
+    }
+
+    match /reports/{reportId} {
+      // Allow raw reads and lists for community updates
+      allow read: if true;
+      
+      // Allow validated creations with valid IDs
+      allow create: if isValidId(reportId) && isValidReport(incoming());
+      
+      // Hardened update gates with key comparisons
+      allow update: if isValidId(reportId) && isValidReport(incoming()) && (
+        // Action: Upvote a report (only changes upvote counter)
+        (incoming().diff(existing()).affectedKeys().hasOnly(['upvotes'])) ||
+        
+        // Action: Modify report status (e.g. municipal resolver assigns or completes)
+        (incoming().diff(existing()).affectedKeys().hasOnly(['status'])) ||
+        
+        // Allow structural changes (preserve immutable original IDs and counters)
+        (incoming().id == existing().id && incoming().createdAt == existing().createdAt)
+      );
+
+      // Support deletion strictly under safe IDs
+      allow delete: if isValidId(reportId);
+    }
+
+    // Notices / Broadcast logs schema
+    function isValidNotice(data) {
+      return data.id is string
+        && data.title is string
+        && data.title.size() <= 250
+        && data.description is string
+        && data.type is string
+        && data.date is string;
+    }
+
+    match /notices/{noticeId} {
+      allow read: if true;
+      allow create, update: if isValidId(noticeId) && isValidNotice(incoming());
+      allow delete: if isValidId(noticeId);
+    }
+
+    // Referendums & Polls schema
+    function isValidPoll(data) {
+      return data.id is string
+        && data.title is string
+        && data.description is string
+        && data.options is map
+        && data.totalVotes is number;
+    }
+
+    match /polls/{pollId} {
+      allow read: if true;
+      allow create: if isValidId(pollId) && isValidPoll(incoming());
+      allow update: if isValidId(pollId) && isValidPoll(incoming()) && (
+        // Action: Cast a community slot vote
+        (incoming().diff(existing()).affectedKeys().hasAny(['options', 'totalVotes'])) ||
+        (incoming().id == existing().id)
+      );
+      allow delete: if isValidId(pollId);
+    }
+
+    // Users schema checker & validation
+    function isValidUser(data) {
+      return data.id is string
+        && data.name is string
+        && data.email is string
+        && data.avatar is string
+        && data.nagarPoints is number
+        && data.rank is string
+        && data.reportsCount is number;
+    }
+
+    match /users/{userId} {
+      allow read: if true;
+      allow create, update: if isValidId(userId) && isValidUser(incoming());
+      allow delete: if isValidId(userId);
+    }
+  }
+}
