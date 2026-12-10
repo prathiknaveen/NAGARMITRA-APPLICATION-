@@ -1,93 +1,197 @@
-# NagarMitra (नगरमित्र) - Smart Civic AI Companion
+<div align="center">
 
-NagarMitra is a modern, full-stack, hackathon-grade civic intelligence platform built on React, Express, and Google Gemini AI. It empowers Indian citizens—starting with the notoriously congested **Silk Board Ward, Bengaluru**—to report physical city infrastructure issues, participate in local peer-auditing, track municipal SLAs, unlock ecological reward passes, and consult an intelligent localized legal advisor.
+# 🏙️ NagarMitra · नगरमित्र
 
----
+### *A friend for your city. A voice for your ward.*
 
-## 🚀 Key Features Matrix (10-in-1 Suite)
+**NagarMitra turns a photo, a voice note or a one-line complaint into a verified, tracked and accountable civic ticket, with Google Gemini doing the heavy lifting.**
 
-NagarMitra implements a cohesive, high-fidelity experience spanning ten distinct tabs and panels:
+![React](https://img.shields.io/badge/React_19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-0F172A?style=for-the-badge&logo=tailwindcss&logoColor=38BDF8)
+![Express](https://img.shields.io/badge/Express-000000?style=for-the-badge&logo=express&logoColor=white)
+![Gemini](https://img.shields.io/badge/Gemini_2.5_Flash-1E3A8A?style=for-the-badge&logo=googlegemini&logoColor=white)
+![Firebase](https://img.shields.io/badge/Firestore-FF9933?style=for-the-badge&logo=firebase&logoColor=white)
 
-1. **Home Dashboard**: View real-time BBMP progress, daily active citizen streaks, a rotating list of AI-generated motivational quotes, and a summary of ecological savings.
-2. **AI-Enabled Report Intake**: File potholes, garbage dumps, or water leak issues. Citizens can upload street images and record voice testimonials. Gemini AI automatically categorizes the grievance, estimates resolution urgency, translates regional languages, and validates reporting authenticity.
-3. **Acoustic Voice Reporter**: Dictate civic hurdles in Kannada, Hindi, or English. Audio inputs undergo acoustic trans-coding and semantic parsing via Gemini to produce clean textual tickets.
-4. **Interactive Tracking & SLA Engine**: Monitor ticket lifecycles (Submitted, Under Review, Dispatched, Resolved) with strict municipal SLA countdowns.
-5. **Decentralized Peer-Verification**: Prevent spam reporting through crowd validation. Residents visit and upvote nearby reported issues to earn validation points.
-6. **Live Civic Map Canvas**: A dynamic, fully custom vector visual map of Bengaluru tracking hot zones, resolved repairs, and active ward hurdles.
-7. **Community Pulse & Referendums**: Vote on municipal policy polls (e.g., Silk Board elevated road plans, dry waste collection adjustments) and explore ward-wide statistic sheets.
-8. **Gamified Rewards & Quests Hub**:
-   - **XP Progression**: Earn XP through reports, validations, and daily activity to level up.
-   - **Merit Badges**: Unlock cryptographic citizen badges (*First Report, Community Guardian, Top Validator, Super Citizen, Community Hero*).
-   - **Streak Maintenance**: Claim a daily check-in bonus to preserve active reporting multipliers.
-   - **Gemini AI Quests**: Automatically generates personalized, ward-specific quests (e.g., "Confirm 3 issues near Outer Ring Road", "Validate water leak near Silk Board Flyover").
-   - **Rewards Store**: Redeem hard-earned points for digital Bengaluru Metro passes, bus ticket coupons, or real-world eco-actions (e.g., BBMP tree planting).
-9. **Gemini Predictive Safeguard Forecasts**: Leverages historical reporting data to forecast monsoon sewage bottlenecks, road erosion risks, and waste accumulations before they occur.
-10. **NagarMitra AI Companion**: A persistent, context-aware conversational chat assistant. Accessible both as a **floating bottom-right bubble** and a full-screen panel, communicating with a Gemini-powered endpoint that is supplied with the resident's active profile and ward stats.
-11. **Administrative Sandbox Panel**: A fully featured official control board displaying municipal analytics, allowing ward hygiene score adjustment, monitoring live municipal impact indicators, triggering simulated heavy monsoons, and displaying the Firestore blueprint schema.
+[The Problem](#-the-problem) · [Features](#-features) · [How It Works](#%EF%B8%8F-how-it-works) · [Tech Stack](#%EF%B8%8F-tech-stack) · [Getting Started](#-getting-started) · [Roadmap](#%EF%B8%8F-roadmap)
+
+</div>
 
 ---
 
-## 🛠️ Tech Stack & Architecture
+## 🚧 The Problem
 
-- **Front-End**: React 19, TypeScript, Tailwind CSS, Lucide Icons, Framer Motion
-- **Back-End**: Node.js, Express, `esbuild` bundling, `tsx` hot execution
-- **AI Integrations**: `@google/genai` TypeScript SDK utilizing `gemini-2.5-flash` for:
-  - Contextual Conversational Chat
-  - Multilingual Speech Translation & Semantic Transcription
-  - Personalized Civic Quest Generation
-  - AI Impact Metrics Estimation (calculating accidents prevented, liters of water saved, and pedestrian night safety hours)
-- **Database Schema**: Structured Firestore configuration defined inside `firebase-blueprint.json` and secured by `firestore.rules`.
+Every Bengaluru resident knows *that* pothole, the one that has been "under review" since last monsoon.
 
----
+Civic complaints get scattered across WhatsApp groups, helpline queues and paper forms. Citizens don't know who is responsible or when a fix is due, and authorities can't tell a real emergency from a duplicate. Over time people stop reporting, and small problems become permanent ones.
 
-## 📦 Local Installation & Setup
+## 💡 The Idea
 
-Ensure you have [Node.js (v18 or higher)](https://nodejs.org/) installed.
+**NagarMitra** (*Nagar* = city, *Mitra* = friend) is an AI civic companion that closes the loop between residents and the municipality:
 
-1. **Clone the repository and install dependencies**:
-   ```bash
-   npm install
-   ```
+> **Report → Verify → Track → Resolve → Reward**
 
-2. **Configure Environment Variables**:
-   Create a `.env` file in the root directory (referencing `.env.example`):
-   ```env
-   GEMINI_API_KEY="your-gemini-api-key-here"
-   APP_URL="http://localhost:3000"
-   ```
-   *Note: In the Google AI Studio container, `GEMINI_API_KEY` is automatically managed and injected via the Secrets/Settings tab.*
-
-3. **Start the Development Server**:
-   ```bash
-   npm run dev
-   ```
-   The backend server and Vite bundler will start in parallel using `tsx` on **port 3000**:
-   ```
-   http://localhost:3000
-   ```
+The pilot is set in the **Silk Board ward, Bengaluru**, one of India's most congested junctions. The reasoning: if civic reporting can work there, it can work anywhere.
 
 ---
 
-## 🏗️ Production Deployment
+## ✨ Features
 
-To package and deploy NagarMitra into standard container services like **Google Cloud Run**:
+NagarMitra is a 10-in-1 civic suite. Each module solves one link in the chain.
 
-1. **Compile & Bundle**:
-   ```bash
-   npm run build
-   ```
-   This generates a fast, static client build in `dist/` and compiles the backend TypeScript `server.ts` into a single, highly performant, self-contained CommonJS file (`dist/server.cjs`) using `esbuild`.
-
-2. **Run in Production**:
-   ```bash
-   npm start
-   ```
+| | Module | What it does |
+|:-:|---|---|
+| 📸 | **AI Report Intake** | Upload a street photo and describe the issue. Gemini classifies it (pothole, garbage, water leak and more), estimates urgency and checks that the report is genuine. |
+| 🎙️ | **Voice Reporter** | Speak in **Kannada, Hindi or English**. Gemini transcribes, translates and turns the recording into a clean, structured ticket. |
+| ⏱️ | **Tracking & SLA Engine** | Follow every ticket from *Submitted* → *Under Review* → *Dispatched* → *Resolved*, with a live countdown against the municipal SLA. |
+| 🤝 | **Peer Verification** | Neighbours confirm nearby issues, which filters out spam and moves real problems up the queue. |
+| 🗺️ | **Live Civic Map** | A custom vector map of Bengaluru showing hot zones, active complaints and completed repairs. |
+| 🗳️ | **Community Pulse** | Vote on local polls, such as the Silk Board elevated road or dry-waste collection timings, and explore ward-level statistics. |
+| 🏆 | **Rewards & Quests** | Earn XP, badges and daily streaks. Gemini generates ward-specific quests, and points can be redeemed for metro passes, bus coupons or tree planting. |
+| 🌧️ | **Predictive Forecasts** | Uses past reports to flag likely monsoon drain blockages, road erosion and waste build-up *before* they happen. |
+| 🤖 | **NagarMitra AI Companion** | A context-aware Gemini chat assistant that knows your profile and ward. Available as a floating bubble or a full-screen panel. |
+| 🏛️ | **Admin Sandbox** | An officials' dashboard with ward analytics, hygiene-score controls, impact indicators, a monsoon simulation and the Firestore schema viewer. |
 
 ---
 
-## 💎 Design System & Visual Polish
+## ⚙️ How It Works
 
-NagarMitra adopts a bespoke **Modern Indian Slate** visual theme:
-- **Typography**: Clean, tech-forward headings paired with high-readability monospaced indicators.
-- **Accents**: Deep Indigo (`#1E3A8A`), vibrant Saffron (`#FF9933`), and Swachh Green (`#10B981`) echoing national civic pride.
-- **Micro-interactions**: Fluid Framer Motion state transitions, scale feedback on hover, and smooth slide-in notification panels.
+```mermaid
+flowchart LR
+    A["👤 Citizen<br/>photo · voice · text"] --> B["🖥️ Express API<br/>server.ts"]
+    B --> C["✨ Gemini 2.5 Flash<br/>classify · translate · verify"]
+    C --> D[("🔥 Firestore<br/>tickets · users · wards")]
+    D --> E["⏱️ Tracking & SLA"]
+    D --> F["🤝 Peer verification"]
+    F --> G["🏆 XP · badges · rewards"]
+    D --> H["🏛️ Admin panel & forecasts"]
+```
+
+**Where Gemini is used**
+
+- 💬 **Conversational chat**: the AI Companion is grounded in the user's profile and ward data
+- 🌐 **Multilingual speech**: transcription and translation of Kannada and Hindi reports
+- 🎯 **Quest generation**: personalised civic tasks for each ward
+- 📊 **Impact estimates**: accidents prevented, litres of water saved, hours of safer night walking
+
+---
+
+## 🛠️ Tech Stack
+
+| Layer | Technology |
+|---|---|
+| **Frontend** | React 19 · TypeScript · Tailwind CSS · Framer Motion · Lucide Icons |
+| **Backend** | Node.js · Express · `tsx` (dev) · `esbuild` (production bundle) |
+| **AI** | Google Gemini `gemini-2.5-flash` via the `@google/genai` SDK |
+| **Data** | Cloud Firestore, with the schema in `firebase-blueprint.json` and security in `firestore.rules` |
+| **Build** | Vite |
+
+---
+
+## 📁 Project Structure
+
+```
+NAGARMITRA-APPLICATION-/
+├── src/
+│   ├── App.tsx               # All screens and panels of the app
+│   ├── main.tsx              # React entry point
+│   ├── index.css             # Tailwind + theme styles
+│   ├── firebase.ts           # Firebase initialisation
+│   ├── firebase-schema.ts    # Typed Firestore models
+│   └── mockData.ts           # Sample ward data for demos
+├── server.ts                 # Express server + Gemini API routes
+├── firebase-blueprint.json   # Firestore collection blueprint
+├── firestore.rules           # Firestore security rules
+├── index.html
+├── vite.config.ts
+├── tsconfig.json
+└── package.json
+```
+
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- **Node.js 18+**
+- A **Gemini API key**, free from [Google AI Studio](https://aistudio.google.com/apikey)
+
+### 1. Clone and install
+
+```bash
+git clone https://github.com/prathiknaveen/NAGARMITRA-APPLICATION-.git
+cd NAGARMITRA-APPLICATION-
+npm install
+```
+
+### 2. Configure the environment
+
+Create a `.env` file in the project root:
+
+```env
+GEMINI_API_KEY="your-gemini-api-key-here"
+APP_URL="http://localhost:3000"
+```
+
+> [!NOTE]
+> Inside Google AI Studio, `GEMINI_API_KEY` is injected automatically from the Secrets tab.
+
+### 3. Run it
+
+```bash
+npm run dev
+```
+
+Open **http://localhost:3000**. The Express server and Vite run together on a single port.
+
+> [!TIP]
+> The app ships with sample ward data (`src/mockData.ts`), so you can explore every screen right away.
+
+### 🌐 Production build
+
+```bash
+npm run build   # static client in dist/ + server bundled to dist/server.cjs
+npm start       # serve the production build
+```
+
+The output is a single self-contained server file, ready for container platforms such as **Google Cloud Run**.
+
+---
+
+## 🎨 Design Language: *Modern Indian Slate*
+
+| Colour | Hex | Meaning |
+|---|---|---|
+| 🟦 Deep Indigo | `#1E3A8A` | Trust and governance |
+| 🟧 Saffron | `#FF9933` | Energy and civic pride |
+| 🟩 Swachh Green | `#10B981` | Cleanliness and resolution |
+
+Clean, tech-forward headings, monospaced data indicators and smooth Framer Motion transitions keep the interface calm, even when the city isn't.
+
+---
+
+## 🗺️ Roadmap
+
+- [ ] Integration with real BBMP grievance channels
+- [ ] Expansion beyond Silk Board to more Bengaluru wards
+- [ ] Offline-first PWA for low-connectivity areas
+- [ ] Duplicate detection using image and location similarity
+
+---
+
+## 👨‍💻 Author
+
+**Prathik N**, B.Tech Electronics & Communication Engineering, VIT-AP University
+
+[![GitHub](https://img.shields.io/badge/GitHub-prathiknaveen-181717?style=flat-square&logo=github)](https://github.com/prathiknaveen)
+
+<div align="center">
+
+---
+
+*Built for the citizens who still report the pothole and still believe it will get fixed.* 🇮🇳
+
+⭐ **If NagarMitra resonates with you, consider starring the repo.**
+
+</div>
